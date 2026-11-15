@@ -17,7 +17,7 @@ import CoreGraphics
 final class AudioLevelMonitor: NSObject {
     /// Schwellwert für "echtes Audiosignal" (ca. −60 dBFS). Digitale Stille (0.0 bzw. Dither)
     /// liegt deutlich darunter.
-    private static let signalThreshold: Float = 0.001
+    private nonisolated static let signalThreshold: Float = 0.001
 
     var onAudioSignalDetected: (() -> Void)?
     var onPermissionDenied: (() -> Void)?
